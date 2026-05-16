@@ -1,0 +1,131 @@
+# ============================================================================
+# criteria.example.yaml  —  COPY THIS TO criteria.yaml AND EDIT IT
+#
+#   cp criteria.example.yaml criteria.yaml
+#
+# This drives the search queries AND the scoring rubric. Everything below is
+# a worked EXAMPLE for an "AI / Agent Engineer in Malaysia" search — replace
+# the values with your own. The interview flow (interview/interview-guide.md)
+# will fill this in for you if you'd rather be asked questions.
+#
+# Scripts re-read this on every run, so tune it freely between runs.
+# ============================================================================
+
+# Job titles you'd accept. Matched against listing titles (case-insensitive).
+target_titles:
+  - "AI Engineer"
+  - "Applied AI Engineer"
+  - "AI Agent Engineer"
+  - "Machine Learning Engineer"
+  - "LLM Engineer"
+  - "Software Engineer"          # only if AI/automation flavored
+  - "Backend Engineer"
+
+# Partial-credit title match if none of target_titles hit but the title still
+# smells right. Tune the regex to your field.
+title_partial_regex: "\\b(ai|llm|agent|ml|machine learning|nlp|automation|engineer|developer)\\b"
+
+target_keywords_in_jd:
+  must_have_any:        # at least one of these should appear for a real hit
+    - "LLM"
+    - "agent"
+    - "LangGraph"
+    - "RAG"
+    - "Claude"
+    - "OpenAI"
+    - "ML"
+    - "vector"
+    - "embeddings"
+    - "MCP"
+  nice_to_have:         # bonus scoring
+    - "TypeScript"
+    - "Python"
+    - "FastAPI"
+    - "GCP"
+    - "ownership"
+    - "early stage"
+    - "0 to 1"
+    - "platform"
+    - "evals"
+
+# Your actual tech stack. Drives the stack_overlap score. THIS is high-signal —
+# put your real tools here (the more JD overlap, the higher the score).
+stack_keywords:
+  - python
+  - typescript
+  - javascript
+  - react
+  - next.js
+  - fastapi
+  - langgraph
+  - langchain
+  - claude
+  - openai
+  - rag
+  - mcp
+  - vector
+  - embedding
+  - llm
+  - prompt
+  - docker
+  - ci/cd
+  - gcp
+  - sql
+
+location:
+  city: "Kuala Lumpur"                 # default search location
+  preferred_geo:                       # substrings that earn full location_fit
+    - "kuala lumpur"
+    - "selangor"
+    - "petaling jaya"
+    - "cyberjaya"
+    - "remote"
+  modes_ok: ["hybrid", "remote", "on-site (KL only)"]
+
+# When a query string ends with one of these, the suffix is treated as the
+# search location and the rest as the search keywords.
+location_markers: [" Kuala Lumpur", " Malaysia", " Selangor", " Singapore", " Remote", " KL"]
+
+compensation:
+  currency: MYR
+  min_monthly: 8000          # hard floor — below this (if salary listed) = reject
+  target_monthly: 12000      # full-ish comp_fit at/above this
+  stretch_monthly: 18000     # max comp_fit at/above this
+  accept_no_salary_listed: true   # don't auto-reject undisclosed — flag instead
+
+seniority:
+  reject_title_keywords: ["intern", "internship", "fresh grad", "fresh graduate", "trainee"]
+
+years_filter:
+  # Reject staff/principal/over-limit-years UNLESS an override signal is present.
+  hard_regex: "\\b(7\\+|7 to|8\\+|10\\+)\\s*years?\\b"
+  jd_hard_regex: "\\b(7\\+|8\\+|10\\+|7\\s*to\\s*10)\\s*years?\\b"
+  override_regex: "founding|first \\d+ engineers|first technical|first hire|small team|series a|seed"
+
+# If a JD requires a language you may not have, it's tiered B-lang (not rejected).
+language_requirement_regex: "\\b(mandarin|chinese|bahasa|bilingual)\\b"
+
+deal_breakers:
+  - "MLM / pyramid / direct selling / commission-only"
+  - "Online casino / gambling operator"
+  - "Ghost listings — no company info, vague JD, no real product"
+
+# Weights must roughly sum to 100. Tune to what you care about.
+scoring_rubric:
+  title_fit: 25
+  jd_keyword_hit: 25
+  stack_overlap: 20
+  comp_fit: 15
+  company_quality: 10
+  location_fit: 5
+
+# JobStreet search strings. Format: "<keywords> <Location-suffix>".
+# The suffix must be one of location_markers above.
+queries_to_run:
+  - "AI Engineer Kuala Lumpur"
+  - "AI Agent Engineer Malaysia"
+  - "LLM Engineer Malaysia"
+  - "Machine Learning Engineer Kuala Lumpur"
+  - "Applied AI Malaysia"
+
+pages_per_query: 2          # JobStreet result pages per query (25-ish each)

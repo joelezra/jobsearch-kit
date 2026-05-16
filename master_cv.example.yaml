@@ -1,0 +1,100 @@
+# ============================================================================
+# master_cv.example.yaml  —  COPY THIS TO master_cv.yaml AND FILL IT IN
+#
+#   cp master_cv.example.yaml master_cv.yaml
+#
+# This is the GROUND TRUTH for tailoring. Cover letters and tailored CVs may
+# only cite facts that exist here — nothing invented. Be specific and put
+# NUMBERS on achievements (%, $, time saved, scale). The interview flow
+# (interview/interview-guide.md) extracts these from you conversationally.
+# ============================================================================
+
+name: "Your Full Name"
+headline: "Your one-line positioning — role | the 3-4 things you're known for"
+location: "City, Country"
+
+contact:
+  linkedin: "https://www.linkedin.com/in/your-handle/"
+  github: "https://github.com/your-handle"
+  email: "you@example.com"
+  phone: "+00 000 000 000"
+
+summary: >
+  2-4 sentence elevator pitch. What layer do you work at, how many years,
+  what have you shipped, what's your bias (empirical? product? infra?).
+  Written in the third-person-ish voice a cover letter would use.
+
+positioning:
+  primary: "The one role title you most want recruiters to slot you into"
+  secondary: ["Acceptable adjacent title", "Another adjacent title"]
+  differentiators:
+    - "What makes you different #1 (be concrete — a project, a metric)"
+    - "Differentiator #2"
+    - "Differentiator #3"
+
+skills:
+  languages_web: ["List", "your", "languages/frameworks"]
+  domain_core:                       # rename this group to your domain
+    - "Core skill 1"
+    - "Core skill 2"
+    - "Core skill 3"
+  backend_cloud_infra:
+    - "FastAPI / your backend"
+    - "Cloud (AWS/GCP/Azure)"
+    - "Docker / CI-CD"
+    - "Databases you know"
+  engineering:
+    - "Testing"
+    - "Observability"
+    - "Whatever practices you bring"
+
+work_experience:
+  - company: "Most Recent Company"
+    title: "Your Title"
+    years: "Start -- End (or Present)"
+    stack: ["Tech", "you", "used"]
+    projects:
+      - name: "Project / system name"
+        highlights:
+          # Each line: action verb + what + QUANTIFIED outcome.
+          - "Built X that did Y, cutting Z by NN% / saving NN hours."
+          - "Architected A handling B at scale C."
+          - "Shipped the reliability layer (caching, retry/backoff), lifting D to NN%."
+      - name: "Second project"
+        highlights:
+          - "Quantified achievement."
+  - company: "Previous Company"
+    title: "Title"
+    years: "Start -- End"
+    stack: []
+    projects:
+      - name: "Project"
+        highlights:
+          - "Quantified achievement."
+
+projects:                            # personal / open-source / side projects
+  - name: "Project name"
+    stack: ["Tech", "stack"]
+    highlights:
+      - "What it does + any traction/metric."
+
+education:
+  - institution: "University"
+    degree: "Degree (Hons class if relevant)"
+    years: "Start -- End"
+
+certifications:
+  - "Cert name (date)"
+  - "Award / placement (date)"
+
+community:
+  - name: "Talk / workshop / hackathon"
+    org: "Where"
+    date: "When"
+    notes: "Result or audience size."
+
+references:
+  - name: "Reference name"
+    title: "Their title"
+    relationship: "How they know you"
+    email: "ref@example.com"

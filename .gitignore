@@ -1,0 +1,18 @@
+# Personal data — never commit
+criteria.yaml
+master_cv.yaml
+shortlist/
+applications/
+li_*.json
+jobs*.json
+*.csv
+
+# keep the empty output dirs in the tree
+!shortlist/.gitkeep
+!applications/.gitkeep
+
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
